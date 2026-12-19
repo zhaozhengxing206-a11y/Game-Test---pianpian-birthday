@@ -1,0 +1,21 @@
+{
+  "name": "pianpian-stars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "翩翩的星星，单人竖屏互动生日游戏与双猫模型工作台",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.cjs && node tools/catalog.cjs",
+    "check": "node tools/check.cjs",
+    "start": "node tools/serve.cjs",
+    "catalog": "node tools/catalog.cjs",
+    "bake": "node tools/bake.cjs",
+    "atlas": "node tools/atlas.cjs",
+    "test": "node tools/check.cjs && node qa/shoulder.cjs",
+    "test:browser": "node qa/solo.cjs && node qa/audio.cjs && node qa/reprise.cjs && node qa/edges.cjs && node qa/studio.cjs",
+    "test:webkit": "node qa/webkit.cjs",
+    "bundle": "python tools/pack.py"
+  }
+}

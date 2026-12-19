@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.csv text eol=crlf
+*.woff2 binary
+*.ttf binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.xlsx binary

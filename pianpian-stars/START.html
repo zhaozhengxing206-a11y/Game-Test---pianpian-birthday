@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翩翩的星星 | 项目手册</title>
+<style>
+:root{color-scheme:light;--ink:#182e4b;--muted:#536888;--paper:#f7f6f3;--border:#dcdfe3;--sky:#1f456d;--sand:#ffdfaf}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}a,button{cursor:pointer}button{background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:3px solid #d68547;outline-offset:4px}
+.wrap{max-width:1120px;width:92%;margin:auto}nav{height:72px;display:flex;align-items:center;gap:24px;white-space:nowrap}
+.brand{font-size:18px;letter-spacing:1px;font-weight:700;margin-right:auto;display:flex;align-items:center;gap:9px}
+.logo{width:31px;height:31px}nav a:not(.brand){color:#405877;font-size:14px}
+header{border-radius:26px;background:#122944;color:white;position:relative;isolation:isolate;overflow:hidden;min-height:394px;display:flex;align-items:center}
+.sky{position:absolute;z-index:-2;inset:0 0 0 auto;width:60%;height:100%;object-fit:cover;object-position:center 62%}
+header:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#102644 0%,#132949 38%,#152c4bea 42%,#182e4b00 68%);z-index:-1}
+.head{padding:42px 5.2%;width:58%}.tag{font-size:13px;color:#f6d6ae;font-weight:500;letter-spacing:2px}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(42px,5.1vw,64px)/1.4 "Songti SC","SimSun",serif;letter-spacing:3px;margin:12px 0}
+.head p{color:#dae5f3;max-width:395px}.buttons{display:flex;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:17px;background:var(--sand);padding:12px 22px;border-radius:35px;color:#222f46;font-weight:650}
+.ghost{background:#fcfaff0a;color:white;border:1px solid #c3d4ee90;padding:11px 21px}
+.btn:hover,.card:hover,.links a:hover{filter:brightness(1.03);transform:translateY(-2px)}
+section{margin:44px auto}.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;flex-wrap:wrap}
+h2{font-size:24px;letter-spacing:1px}h3{font-size:17px}.desc,small{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:15px;padding:20px;display:flex;flex-direction:column;gap:7px;transition:transform .2s}
+.card span:first-child{color:#395d83;letter-spacing:.04em;font-weight:600;font-size:12px}.card span:first-child:after{content:'↗';float:right;font-size:17px}
+.card small{font-size:14px}.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a,.links button{background:#ebeff3;padding:9px 15px;border-radius:8px;display:inline-block;color:#244764}
+aside{background:#ebeee9;padding:19px 22px;margin-top:16px;border-radius:14px;display:flex;align-items:center;gap:20px}
+aside pre{font:14px/1.7 inherit;overflow-wrap:anywhere;white-space:pre-wrap;margin:5px 0;font-family:inherit}
+aside button{white-space:nowrap;border:1px solid #839baa;border-radius:25px;padding:8px 16px;margin-left:auto;font-size:14px}
+#gallery{grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.picture{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:white;display:flex;flex-direction:column}
+.picture img{display:block;width:100%;aspect-ratio:941/1672;object-fit:cover;background:#d6dce6}
+.picture:nth-last-child(-n+2) img{object-fit:contain;background:#1b2c4b}
+.pic-text{padding:13px 13px 16px;display:flex;flex:1;flex-direction:column}
+.picture small{font-size:12px}.pic-text p{font-size:13px;color:#51627b;margin:4px 0 12px}
+.pic-text .links{margin-top:auto;gap:12px}.picture a{color:#295c8d;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.picture .links a{background:none;padding:0} .picture h3{font-size:15px}
+#filter{background:white;border:1px solid #ccd3de;border-radius:24px;padding:8px 17px;width:246px}
+.no{margin:16px 0;color:var(--muted)}.sample{width:100%;border-radius:16px;margin-top:12px;display:block}
+footer{color:var(--muted);padding:22px 0 32px;border-top:1px solid var(--border);font-size:13px}
+dialog{width:min(870px,94vw);max-height:88dvh;border:0;border-radius:17px;padding:0;color:inherit;background:#fff}
+dialog::backdrop{background:#13263ec0}dialog header{position:sticky;top:0;min-height:0;padding:14px 22px;border-radius:0;justify-content:space-between;gap:14px}
+dialog h2{font-size:17px}dialog header a,dialog header button{font-size:14px;color:#ffe6b7}
+dialog header a{margin-left:auto}dialog article{padding:18px 27px 28px}article h2{font-size:21px;margin:20px 0 10px}article h3{margin:15px 0 5px}
+article p{margin:6px 0}article code,article pre{background:#eef1f5;border-radius:6px;color:#173b60;overflow-wrap:anywhere}
+article pre{padding:11px 16px;white-space:pre-wrap;line-height:1.55}article code{padding:1px 4px}article table{border-collapse:collapse;font-size:14px;display:block;overflow:auto}
+article th,article td{padding:6px 10px;border:1px solid #dae1e9;text-align:left;min-width:95px}article th{background:#f0f5f9}
+article a{color:#175583;text-decoration:underline;overflow-wrap:anywhere}
+@media(max-width:900px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.head{width:63%}}
+@media(max-width:680px){nav{height:59px;gap:14px}.brand{font-size:16px}nav a:last-child{display:none}
+ header{border-radius:19px;min-height:0;align-items:end}.sky{width:100%;height:310px;object-position:center 75%}
+ header:after{background:linear-gradient(0deg,#132947 0%,#132947 calc(100% - 222px),transparent calc(100% - 105px))}
+ .head{padding:220px 20px 26px;width:100%}.head h1{font-size:39px;margin:5px 0}.tag{font-size:12px}
+ .head p{font-size:14px}.buttons{gap:8px;margin-top:20px}.btn{padding:11px 16px;gap:7px;font-size:14px}
+ .ghost{padding:10px 15px}section{margin:27px auto}
+ .grid,#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:14px;gap:7px}.card h3{font-size:16px}.card small{font-size:13px}
+ aside{display:block;padding:16px}aside button{margin:6px 0 0}h2{font-size:22px}#filter{width:100%}
+ dialog article{padding:10px 18px 24px}dialog header{padding:14px}article p{font-size:14px}dialog header h2{font-size:14px}
+}
+@media(max-width:680px){
+article table,article table tbody,article table tr,article table td{display:block}
+article table tr{border:1px solid var(--border);border-radius:11px;margin:9px 0;overflow:hidden}
+article table tr:first-child{display:none}
+article table td{border:0;padding:5px 10px 7px;overflow-wrap:anywhere}
+article table td:first-child{padding:8px 10px;background:#edf3f8;font-weight:700}
+article table td:not(:first-child):before{content:attr(data-label);display:block;font-size:12px;color:#5e7696}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<nav><a class="brand" href="#"><svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="34" height="34" rx="11" fill="#163453"/><path fill="#ffe1af" d="M17 6a11 11 0 1 0 11 15A10 10 0 0 1 17 6"/><path fill="#fff4de" d="M24 5Q24 11 29 11Q24 11 24 17Q24 11 19 11Q24 11 24 5"/></svg>项目手册</a><a href="#books">交接</a><a href="#art">资源</a><a href="#tables">配表</a><a href="#check">验收</a></nav>
+<header><img class="sky" src="art/share/cover.png" alt="月牙泉边，两只猫并肩望着银河">
+<div class="head"><span class="tag">一起摘星版　/　单人竖屏游戏</span>
+<h1>翩翩的星星</h1><p>从沙丘上的第一颗星，走到月牙泉边的生日烟花。<br>解压后即可离线试玩，也可以单独查看双猫模型。</p>
+<div class="buttons"><a class="btn" href="play/index.html">开始试玩 <span>→</span></a><a class="btn ghost" href="play/cats.html">双猫 3D 预览</a></div></div></header>
+<main>
+<section id="books"><div class="sectiontitle"><h2>接着做这个项目</h2><span class="desc">点开手册即可阅读，无需安装 Markdown 编辑器</span></div>
+<div id="cards" class="grid"></div>
+<aside><div><b>给下一台设备上的 AI</b><pre id="prompt">请先读本目录的 AGENTS.md 和 AI_HANDOFF.md，核对现有配置，运行 node tools/check.cjs，再继续我的需求。保留已定稿的动作、文案和单人玩法。我的下一项需求是……</pre></div><button id="copy" type="button">复制开场语</button></aside></section>
+<section id="art"><div class="sectiontitle"><div><h2>美术资源</h2><span class="desc">PNG 原画与游戏内 WebP 一一对应。两张兼容图集来自同一套 3D 模型。</span></div><input type="search" id="filter" placeholder="搜索场景、文件名或用途" aria-label="筛选美术资源"></div>
+<div class="grid" id="gallery"></div><p class="no" id="none" hidden>没有匹配的资源。可以试试「星空」「许愿」或「三花」。</p>
+<div class="links" style="margin-top:16px"><a href="art/share/cover.png">银河双猫原图</a><a href="art/share/share-cover.jpg">分享封面</a><a href="art/share/legacy-invitation.jpg">原网址邀请卡</a><a href="art/share/legacy-qr.png">原网址二维码</a><a href="catalog/assets.csv" download>文件清单</a></div></section>
+<section id="tables"><div class="sectiontitle"><h2>策划配表</h2><p class="desc">修改工作簿副本后，先预检再导入。构建直接读取 config 里的 JSON。</p></div>
+<div class="links"><a href="catalog/GameTables.xlsx" download>下载 Excel 配表</a><a href="catalog/parameters.csv" download>参数速查 CSV</a><a href="catalog/music.csv" download>生日歌 CSV</a><button type="button" data-doc="docs/PARAMETERS.md">查看导入步骤</button></div>
+</section>
+<section id="check"><div class="sectiontitle"><h2>验收参考</h2><p class="desc">核对两只猫抬爪、翅膀扇动、名字点亮和尾巴的轮廓。</p></div>
+<a href="docs/images/stars.jpg"><img class="sample" src="docs/images/stars.jpg" loading="lazy" alt="星座互动的四个关键画面"></a>
+<div class="links" style="margin-top:16px"><a href="docs/images/walk.jpg">同行与抬爪</a><a href="docs/images/tails.jpg">尾巴调整对比</a><a href="docs/images/scenes.jpg">三个章节对照</a></div>
+</section>
+</main><footer>项目资料与游戏分开存放。只想送出礼物时，单独转发 play/index.html 即可。</footer></div>
+<dialog id="reader"><header><h2 id="bookTitle"></h2><a id="file" download>下载原文</a><button type="button" id="close">关闭</button></header><article id="content"></article></dialog>
+<script>
+const info={"assets":[{"id":"hero","scene":"封面","usage":"封面人物与纸星星，右侧为翩翩","master":"art/masters/hero.png","file":"art/web/hero.webp","width":941,"height":1672},{"id":"chase","scene":"月牙泉和星空","usage":"四个双猫场景共用的星空沙丘背景","master":"art/masters/chase.png","file":"art/web/chase.webp","width":941,"height":1672},{"id":"box","scene":"生日歌","usage":"星铃与琴键使用同一个背景","master":"art/masters/box.png","file":"art/web/box.webp","width":941,"height":1672},{"id":"wish","scene":"许愿","usage":"闭眼，默认显示常亮烛火","master":"art/masters/wish.png","file":"art/web/wish.webp","width":941,"height":1672},{"id":"blow","scene":"吹蜡烛","usage":"吹气时的表情","master":"art/masters/blow.png","file":"art/web/blow.webp","width":941,"height":1672},{"id":"rise","scene":"睁眼过渡","usage":"烟雾出现后的过渡表情","master":"art/masters/rise.png","file":"art/web/rise.webp","width":941,"height":1672},{"id":"awake","scene":"愿望达成","usage":"两人都睁开眼睛","master":"art/masters/awake.png","file":"art/web/awake.webp","width":941,"height":1672},{"id":"moon","scene":"烟花和合照","usage":"保存合照时的绘制底图","master":"art/masters/moon.png","file":"art/web/moon.webp","width":941,"height":1672},{"id":"cat0","scene":"翩翩，奶油白猫","usage":"未启用 WebGL 时使用，12 列 16 行，每格 208 × 184","master":"src/cats/model.js","file":"art/atlas/cream.webp","width":2496,"height":2944},{"id":"cat1","scene":"星星，三花猫","usage":"未启用 WebGL 时使用，12 列 16 行，每格 208 × 184","master":"src/cats/model.js","file":"art/atlas/calico.webp","width":2496,"height":2944}],"books":[{"file":"docs/DEPLOY.md","title":"运行与迁移","about":"直接试玩、手机预览、配置环境和迁移资料。","body":"# 在另一台设备上运行和部署\n\n## 先选目标\n\n| 使用方式 | 最少需要 | 入口 |\n| --- | --- | --- |\n| 电脑离线试玩 | 支持 JavaScript、WebP 和 Web Audio 的浏览器 | `play/index.html` |\n| 查看工作台 | 启用 WebGL 的桌面浏览器 | `play/cats.html` |\n| 查阅交接资料 | 浏览器，Excel 可选 | `START.html` |\n| 普通修改、重建和校验 | Node.js 20 或以上 | `node tools/build.cjs` |\n| 导入表格或制作 ZIP | 上一行工具，加 Python 3.10 或以上 | `tools/import_sheet.py`、`tools/pack.py` |\n| 更新字体 | Python、fontTools 和 Brotli | `tools/fonts.py` |\n| 图集重绘和浏览器自动化 | Node.js、Playwright 和 Chrome 或 Edge | `tools/atlas.cjs`、`qa/` |\n\n本次验证环境为 Windows、Node.js 24.24.0、Python 3.12.16、Playwright 1.62.1。字体工具验证版本为 fontTools 4.69.1、Brotli 1.2.1。Three.js r160 和两款字体已随包附带。没有后端、数据库、游戏账户或 API 密钥依赖。\n\n## 第一次解压\n\n1. 解压整个 ZIP。不要在压缩软件的预览窗口里运行。若来自 GitHub 的 Code 下载包，先进入仓库目录，再进入 `pianpian-stars`。\n2. 双击 `START.html`。点「开始试玩」进入游戏。也可以把 `play/index.html` 单独复制到任意目录，用 Chrome 或 Edge 打开。浏览器需要一次点击才能启动音频。\n3. 只想用手机试玩，优先用现有的 [生日网页](https://zhaozhengxing206-a11y.github.io/Game-Test---pianpian-birthday/)，或用下面的局域网方法打开改过的新版本。手机的文件预览器有时不能执行 HTML 内的脚本。\n4. 继续开发时，把包含 `package.json` 的整个文件夹交给新的代码助手。让它先读本目录的 `AGENTS.md` 和 `AI_HANDOFF.md`。局部复制 `play/` 无法还原全部制作流程。\n\n## 在电脑上修改\n\n从 [Node.js](https://nodejs.org/) 安装 Node，从 [Python](https://www.python.org/) 安装可选的 Python。终端当前目录应为项目文件夹。路径可以有中文和空格。\n\n```sh\nnode --version\nnode tools/check.cjs\nnode tools/build.cjs\nnode tools/catalog.cjs\nnode tools/check.cjs\nnode qa/shoulder.cjs\n```\n\n第一次检查用于确认解压完整。改动源文件后应先构建、刷新清单，再次检查。默认构建不需要 `npm install`，不读取其他项目。若电脑自带 npm，`npm run build` 等价于重建网页并刷新目录，`npm test` 还会做前肢连续性检查。\n\nWindows 可以使用 `py -3` 代替 `python`。macOS 或 Linux 若命令名为 `python3`，把下文各个 `python` 替换为 `python3`。移动资料时不用复制 `node_modules`、虚拟环境或浏览器缓存。\n\n## 手机看改动\n\n```sh\nnode tools/serve.cjs\n```\n\n默认服务只监听本机。主页面为 `http://127.0.0.1:4173/`，模型预览为 `http://127.0.0.1:4173/cats.html`。端口占用时可换成 `node tools/serve.cjs 4174`。\n\n要在手机查看，请让电脑和手机连接同一个可信网络，显式启动局域网模式。\n\n```sh\nnode tools/serve.cjs 4173 --lan\n```\n\n在手机浏览器中打开终端列出的、对应电脑 Wi-Fi 网卡的地址。局域网模式会把游戏与预览提供给能访问该端口的设备。服务只返回这两个 HTML，不列出目录。结束时按 Ctrl+C。若网络隔离或防火墙拦截，改用本机浏览器或已部署的 HTTPS 页面。\n\n## 需要自动化或重做美术时\n\n在项目目录临时安装 Playwright。已有可用安装时可直接使用。此依赖仅供可选工具，不随迁移包复制。\n\n```sh\nnpm install --no-save --package-lock=false playwright@1.62.1\nnode qa/solo.cjs\nnode qa/audio.cjs\nnode qa/reprise.cjs\nnode qa/edges.cjs\nnode qa/studio.cjs\n```\n\n脚本默认使用系统 Chrome。只安装 Edge 的 Windows 可用 `$env:CHANNEL='msedge'` 再执行。也可只跑 Edge 触屏流程 `node qa/solo.cjs play/index.html msedge mobile`。WebKit 单独执行 `npx playwright install webkit`、`node qa/webkit.cjs`。浏览器自动化会把截图保存到 `.aitest/`。该目录不在交付列表。\n\n如果使用的包源没有这个版本，选择该源支持的 Playwright 并记录版本，再重新执行以上流程。模型烘焙、图集生成和字体裁剪见 [美术手册](ART.md)。重新生成素材前保留能用的原版。\n\n## 发布到自己的静态站点\n\n默认打包不发布任何网站。需要链接预览图时，把示例替换成实际准备托管的 HTTPS 目录，包含子路径和结尾的斜线。\n\n```sh\nnode tools/build.cjs --site https://example.org/birthday/\n```\n\n这会生成 `site/index.html` 和 `site/share-cover.jpg`。将这两个文件放在目标目录，检查页面和图片分别返回成功响应，手机点击以后能出声，星星能捡、蜡烛能灭、合照能打开。`config/share.json` 里记录的旧网址用于识别历史物料，命令显式传入的地址才会写进新站点。\n\n现有 GitHub 仓库根目录的两个线上文件和本目录分开维护。上传本目录不会自动用新版本替换根目录的游戏。不要将全部开发资料当作公开站点必需的文件。旧二维码和邀请卡仍指向原来的网址。新地址要另做二维码并在手机验证。微信转发缩略图、音频与长按保存需要真机复核。\n\n## 再次打包与核验\n\n```sh\npython tools/pack.py\npython tools/pack.py --verify releases/pianpian-stars.zip\n```\n\n脚本先重建、刷新清单、做基础检查与前肢测试，再按文件白名单生成 `releases/pianpian-stars.zip`。包内附 `SHA256SUMS`。本机可选的 `extras/` 历史录像和设计存档不随日常源码包自动发布。它们不影响游戏运行。\n\n如果解压的是完整迁移包，可以从项目目录运行 `python tools/pack.py --extras extras` 来保留附录，输出 `releases/pianpian-stars-full.zip`。只传给需要接手这些历史资料的人。要核验收到的完整包，运行 `python tools/pack.py --verify \"压缩包的实际路径\"`，这一步只用 Python 标准库。GitHub 的 Code 下载包由平台生成，不带这份校验清单，请用 `node tools/check.cjs` 检查解压后的工程。\n\n## 常见情况\n\n- 页面显示纯文本。先解压，用浏览器打开 HTML，不要用 GitHub 的源码查看器或聊天附件预览。\n- 没有声音。点击开始按钮，检查页面静音开关和同源的另一标签页。静音偏好可能保存在当前浏览器。\n- 工作台无法进入。先确认 WebGL 可用。正式游戏可以退回到预绘图集，3D 工作台需要实时 WebGL。\n- 配表改完没有生效。先预检并导入，打开该目录下的 `play/index.html`。原生日网页不会自动更新。\n- Node 在终端找不到。安装完成后重开终端，核对 `node --version` 和当前目录。Windows 若限制 npm 的 PowerShell 脚本，可直接使用 `node` 命令或 `npm.cmd`。\n"},{"file":"AI_HANDOFF.md","title":"AI 项目记忆","about":"已定稿的体验、不可遗漏的动作和下一步检查。","body":"# 翩翩的星星，给下一台设备上的 AI\n\n## 从这里恢复上下文\n\n这是「一起摘星版」的可编辑工程。代码位于 `pianpian-stars/`，识别标志是本目录下的 `package.json`、`config/cats.json` 和 `src/world.js`。上一级仓库的已有首页是独立发布版本。项目不依赖原电脑目录、某个聊天会话、云端模型或 API 密钥。\n\n1. 读 [AGENTS.md](AGENTS.md)，确认当前目录与用户的新需求。先查看现有改动。\n2. 打开 `START.html` 查阅素材，或打开 `play/index.html` 试玩。`play/cats.html` 可独立检查猫咪模型。新机器可以先执行 `node tools/check.cjs` 确认交接完整。\n3. 文案和调参看 [配表手册](docs/PARAMETERS.md)，脚本和交互看 [流程说明](docs/LOGIC.md)，造型与贴图看 [美术手册](docs/ART.md)，新设备与打包看 [迁移说明](docs/DEPLOY.md)。\n4. 用户的新指示优先。下面记录的是交接时已通过的设计选择，方便有针对性地修改。\n\n## 体验与角色\n\n这是一份给「翩翩」的生日礼物，送礼人署名「星星」。整部作品只需要一个人操作。陪伴感来自三花猫主动跟随、回答、补亮星座和音乐伴奏。无账号、无联网匹配、无双人分屏。界面以手机竖屏为主，保留电脑键鼠操作。\n\n- 翩翩是视觉中心。人物使用欧美卡通电影式的三维插画，发丝顺滑，表情自然。主角有盘发、星形发卡和珠饰。星星为深色短发。避开毛绒人发、塑胶高光、翻白眼、红围巾和过强的发丝飘动。\n- 夜蓝色天空、柔和晚霞、沙丘、月牙形水面和星光是场景基调。暖色有明确光源。界面留出呼吸空间，不叠加地域符号。\n- 游戏白猫对应翩翩，有星形发卡和珠链。三花对应星星，背蓝包，有月牙吊坠。两只猫都没有刘海。**分享封面**使用单独的银河双猫插画，三花没有蓝包和肩带。不要把这项封面要求自动套进游戏。\n- 人物、沙丘底图和蛋糕动作是分帧插画。实时 3D 由双猫、场景内星星和相关模型组成，数据从脚本生成。没有另存的人物骨骼工程、PSD 图层或 Blender 模型可供还原。\n\n## 已定稿的细节\n\n| 场景 | 维持的行为 |\n| --- | --- |\n| 封面 | 题签「给翩翩的生日礼物」。纸星星彩蛋「有一颗不用捡」。语气自然，称呼用翩翩和星星。 |\n| 月牙泉 | 先点脚边一颗，再找四颗。三花始终是自然陪伴，避免绕白猫转圈。收集祝福来自 `story.blessings`。 |\n| 一人一边 | 「请点亮星星，另一边交给我」。五组双侧星点完成后出现发光的「翩翩」。可点名字、蝴蝶或空白天空，主蝶扇动。两只猫分别抬对应的爪，向上伸，肩膀连贯。 |\n| 生日歌 | 五个星铃、四句 25 个音。轻点、向左滑奏或逐颗点、句尾长按。提供示范、重试、合奏和自由弹奏。 |\n| 许愿 | 同一页十一项，允许多选和全选。小屏可滚动。强调事业与成长，保留年收入翻倍、组建自己的团队、让好项目主动找上门等选项。 |\n| 吹蜡烛 | 闭眼许愿，火焰保持点亮，选好心愿后点按钮或火焰。熄灭后两个人一起睁眼。不读取麦克风。 |\n| 烟花与合照 | 点天空放烟花，可保存 1080 × 1920 合照。留有重玩入口。没有最终私人信件正文，等用户提供后再接入。 |\n\n## 最近一次模型修改\n\n两只猫的尾巴中后段平均增厚约 16%，保留原尾根和原动画。`src/cats/model.js` 的 `catCurve` 给出弯曲中线。`config/cats.json` 中的 `tailProfile` 给出 13 个截面的倍率。`groom.js` 控制毛束，`surface.js` 负责明暗、毛尖和深度，`rig.js` 中的 `makeTailRig` 控制 17 个节点。旧版与新版已对照 4,804 个动作姿态，运动矩阵一致。交接包里的 `tools/check.cjs` 对当前模型取样，两项验证范围不同。\n\n`src/world.js` 的 `draw` 在追星交错时只调整深度，避免白猫尾尖穿过三花额头。坐姿抬爪的上臂与胸部属于同一闭合表面。改动作时先用工作台看星星视角的「伸爪摘星」，再玩实际星空章。姿势对照见 `docs/images/tails.jpg` 和 `docs/images/stars.jpg`。\n\n## 迁移时留意\n\n- 单文件游戏内嵌所有必要贴图、模型、字体和声音逻辑。没有外部音轨。`src/score.js` 管理总音量、可见性和同源标签页互斥。音量偏好留在浏览器本机，关卡和心愿没有云存档。\n- 打包时保留既有的 WOFF2 字体子集。增加新汉字时核对字形，按手册重新裁剪。游戏内名称、可访问标签、歌词和合照文字分散于页面和脚本，换主角前检索所有「翩翩」「贾翩翩」「星星」。\n- 原仓库为 [Game-Test---pianpian-birthday](https://github.com/zhaozhengxing206-a11y/Game-Test---pianpian-birthday)。`art/share/legacy-qr.png` 和邀请卡指向旧的正式地址。迁移服务器时请换掉这两份物料。不要假设微信会显示自定义原生分享卡。\n- 推荐接手提示语「请读当前项目 AGENTS.md 和 AI_HANDOFF.md，先核对源文件与配置，再按我的新需求继续开发。保留已有玩法，完成后更新说明并重新验收。」\n"},{"file":"docs/LOGIC.md","title":"代码与场景流程","about":"从第一颗星追到生日烟花，定位每段脚本。","body":"# 游戏运行逻辑与验收\n\n## 入口与场景\n\n`src/page.html` 是模板。`tools/build.cjs` 依次注入样式、Three.js、配置、WebP、声音、特效、双猫和主流程。`src/song.js` 在主流程音乐部分展开。`play/index.html` 运行时不再读取外部 JSON。`play/cats.html` 是独立的模型工作台。`tools/catalog.cjs` 输出 CSV 并把手册编入 `START.html`。\n\n导航有六章，游戏内部有八个场景。月牙泉章包含近景、行走、收集完成三个场景。`src/main.js` 的 `go` 负责切换和准备美术。`later` 使用序列号约束延时操作。跨章后旧计时器不应向新场景写入。\n\n| 状态 | 主要入口 | 验收条件 |\n| --- | --- | --- |\n| cover | `init`、`secret`、`start` | 可以点纸星星读彩蛋，用户动作触发声源。 |\n| oasis | `firstStar`、`picked` | 近景点亮第 1 颗，口袋数变为 1。 |\n| walk | `World.seek`、`setWalk` | 点目标或沙面移动。后四颗按次序出现，三花跟随。 |\n| run | `go`、`look` 按钮 | 口袋显示 5 颗，显示最后一句祝福，可进入星空。 |\n| stars | `buildWings`、`grab`、`lightOne` | 伙伴延时补另一侧。十个星点全部亮起，出现「翩翩」、蝴蝶和继续按钮。 |\n| music | `startMusic`、`hitBell`、`listenPhrase` | 允许点击、滑奏、句尾长按和示范，完成后可合奏、重试或继续。 |\n| wish | `fitWishes`、`chooseWish`、`blowOut` | 未选愿时不可提前熄灭，可多选或全选，成功后两人睁眼。 |\n| lights | `souvenir`、`showPhoto` | 点天空触发烟花，保存 1080 × 1920 PNG，重玩返回封面。 |\n\n## 运行时分工\n\n- `src/world.js` 管理透视投影与近景镜头，负责 WebGL 和 Canvas 回退。`slots[0]` 为近景的占位，行走目标从 `slots[1]` 开始。`World.look` 触发双侧猫咪抬爪，`World.engine` 可用于确认实际走的渲染路径。\n- `src/score.js` 使用 Web Audio 合成旋律与反馈声。只有一个总输出。进入音乐章暂停环境旋律。静音偏好保存在 `pianpian-stars-muted-v3`，同源标签通过 `pianpian-birthday-sound-v3` 协调。按 M 可切静音。弱化动态、切后台和跨页恢复均需检查。\n- `src/song.js` 中，`bars` 记录四句边界。第 6、12、19、25 个音是长按。演奏后进入自由弹琴，钢琴热区与音乐盒原图对齐。没有独立的背景 MP3 或录制人声需要搬运。\n- `src/effects.js` 负责星空、尘粒和烟花。`src/sparks.js` 负责触摸反馈、飞行动画和蝴蝶等前景效果。`src/design.css` 负责蝶翼扇动、火苗、人物画面切换和竖屏布局。\n- 心愿选择只在本次页面会话内使用。刷新不恢复整章进度。照片由本地 Canvas 绘制。没有麦克风录音、远程存档或后台上传接口。\n\n## 回归脚本\n\n| 命令 | 覆盖内容 |\n| --- | --- |\n| `node tools/check.cjs` | 默认输入、贴图尺寸、模板语法、成品与清单一致性、模型绑定和反例。 |\n| `node qa/shoulder.cjs` | 双猫精细和轻量网格中，肩胸连通与腕部连续性。 |\n| `node qa/solo.cjs` | Chrome 390 × 844、桌面 1280 × 850、360 × 640 强制兼容图集，检查主流程、保存和重玩。 |\n| `node qa/audio.cjs` | 静音偏好、输出与多标签页。 |\n| `node qa/reprise.cjs` | 示范恢复、取消长按、25 音、回放、重试和跨章。 |\n| `node qa/edges.cjs` | 三种竖屏尺寸上的尾巴和地面边界。head 为几何近似距离，交错遮挡需看实际画面。 |\n| `node qa/studio.cjs` | 工作台的六个视角、抬爪、素模、轻量切换和彩蛋。 |\n| `node qa/webkit.cjs` | 390 和 360 宽度的 WebKit 路径，重点检查窄屏与滚动。 |\n\n浏览器脚本需按 [部署说明](DEPLOY.md) 准备环境。`qa/lab.cjs` 在 `.aitest/` 暂存测试页，将可控时钟与观测函数插入临时副本。正式游戏没有这些测试入口。部分用例固定了交接时的 11 项心愿、25 音和原有操作顺序。若设计刻意改变，同步更新对应断言和验收图。\n\n## 交接时的检查范围\n\n已在 Windows 上使用 Chrome、Edge 和 Playwright WebKit 的模拟设备检查。重点操作包含两只猫的视线和尾巴、前肢上抬、追星起步遮挡、完成后点名字、长按中断、选愿滚动、静音和保存合照。不同操作系统的字体、GPU、手机真机、微信内网页和分享卡仍需要在目标设备复核。没有把原电脑测试缓存放进可发布源码。\n"},{"file":"docs/ART.md","title":"美术与模型","about":"原画、贴图、字体、光照烘焙和动作。","body":"# 美术资源与双猫工作台\n\n`START.html` 按场景展示运行贴图，支持搜索和下载原画。`catalog/assets.csv` 记录相对路径、类别、贴图标识、尺寸、文件大小和 SHA-256。文件名与 `config/assets.json` 对照。\n\n## 插画与转场\n\n| 标识 | 场景 | 视觉要求 |\n| --- | --- | --- |\n| hero | 封面 | 主角优先，双人表情自然，右侧纸星星可点。 |\n| chase | 月牙泉、追星、星空 | 共享沙丘底图。保留星座、猫和水面的空间。 |\n| box | 生日歌 | 五个星铃和琴键另在程序内定位。更换背景后检查琴键。 |\n| wish | 许愿 | 两人闭眼，火苗由页面单独绘制。 |\n| blow | 吹气 | 轻微吹气动作，头发稳定。 |\n| rise | 过渡 | 与前后帧对齐，避免翻白眼。 |\n| awake | 愿望达成 | 两人同时睁眼。 |\n| moon | 烟花与合照 | 结尾底图同时用于生成下载照片。 |\n\n`art/masters/` 含上述八幅 941 × 1672 PNG 成图。`art/web/` 是同名的游戏用 WebP。原图为平面成图，没有分层工程。新文件需保留对应尺寸和构图。不要在底图上直接画入按钮、火焰、星点或文字。替换后先测试 360 × 640 和 390 × 844，检查裁切与热点。\n\n游戏直接使用 WebP。更新 PNG 后可用下列工具导出。第一行只输出 `.aitest/hero.webp`，第二行会备份旧贴图并写回。用其他插画标识代替 hero 即可处理相应画面。工具需要 Playwright 和 Chrome。\n\n```sh\nnode tools/texture.cjs hero\nnode tools/texture.cjs hero --write\nnode tools/build.cjs\nnode tools/catalog.cjs\nnode tools/check.cjs\n```\n\n## 双猫结构\n\n打开 `play/cats.html` 可看同行、对望、看星星、两只猫的单独视图和游戏机位。拖动查看轮廓，滚轮或加减号缩放。切到看星星时按「伸爪摘星」，再切素模确认前肢和胸部从肩到脚掌的过渡。\n\n| 模块 | 负责内容 |\n| --- | --- |\n| `src/cats/model.js` | 程序化网格、五官、耳朵、项链、挎包、连续前肢和尾巴截面。 |\n| `src/cats/rig.js` | 头颈、眨眼、呼吸、步态、前爪和 17 节尾巴骨架。 |\n| `src/cats/groom.js` | 稳定的细毛分布、长度与梳理方向。 |\n| `src/cats/surface.js` | 光照、纹理、毛尖透明度、蒙皮和交错时的深度偏移。 |\n| `src/world.js` | 手机镜头、三花跟随、坐姿互动、遮挡顺序和兼容显示。 |\n| `src/studio/` | 预览界面、镜头、操作、截图与同一套猫的不同精度。 |\n\n调整尾巴蓬松感时，`tailProfile` 从根到尖定义 13 个半径倍率。外形截面和运动节点数量不同。只改粗细时保留 `catCurve`、`makeTailRig` 和 `draw` 的深度判断。检查轻量毛束在摆动时是否越出画框。立姿、坐姿都要检查。动作验收图在 `docs/images/`。\n\n## 烘焙、兼容图集和字体\n\n`art/ao/` 中，`ao.json` 是精细站姿，`ao-low.json` 是轻量站姿，`ao-still.json` 是精细坐姿，`ao-sit.json` 是轻量坐姿。每份先白猫后三花。数据按部件和顶点顺序存储，网格拓扑变化后必须一同更新。\n\n改网格或尾部轮廓后，先备份 `art/ao/` 和 `art/atlas/`。烘焙只用 Node，重画兼容图集还需要 Playwright 与带 WebGL 的 Chrome。不要在导出过程中同时修改模型。\n\n```sh\nnode tools/bake.cjs\nnode tools/atlas.cjs\nnode tools/build.cjs\nnode tools/catalog.cjs\nnode tools/check.cjs\nnode qa/shoulder.cjs\nnode qa/edges.cjs\nnode qa/studio.cjs\n```\n\n`cream.webp` 和 `calico.webp` 均为 2496 × 2944。12 列、16 行，每格 208 × 184。前十二行对应不同方向的站立与走路，后四行用于近景和星空。帧顺序同时由 `tools/atlas.cjs` 和 `src/world.js` 的平面绘制路径约定。兼容版使用预绘帧，视角和毛发细节会比实时 3D 简化。\n\n`art/fonts/` 保存两款 TTF 原字体和两份 WOFF2 子集。Round 用 ZCOOL KuaiLe，Ink 用 Ma Shan Zheng。新增标题或手写字时修改 `tools/fonts.py` 相应字符集并重建。保持原文时可直接用现有 WOFF2。建议安装到独立的虚拟环境。\n\n```sh\npython -m pip install fonttools==4.69.1 Brotli==1.2.1\npython tools/fonts.py\nnode tools/build.cjs\nnode tools/catalog.cjs\nnode tools/check.cjs\n```\n\n## 分享与许可\n\n`art/share/cover.png` 为银河双猫的正式成图，`share-cover.jpg` 为网页分享图。两张 `legacy-` 文件带原网址，仅用于原链接。换域名或项目路径时另制二维码和邀请卡。\n\n游戏插画和分享图为本项目定制生成，源码内没有原始人物参考照片。Three.js r160 的 MIT 文本见 `vendor/three-MIT.txt`。字体许可分别见 `art/fonts/ZCOOLKuaiLe-OFL.txt` 和 `art/fonts/MaShanZheng-OFL.txt`。保留随附许可与署名。项目没有为其余定制代码和插画额外指定开源许可。\n"},{"file":"docs/PARAMETERS.md","title":"配置与改表","about":"改文案、调整节奏，预检工作簿并导入。","body":"# 修改配置与导入配表\n\n构建读取 `config/` 下的 JSON。`catalog/GameTables.xlsx` 是可编辑的交接工作簿，能通过脚本写入配置。`catalog/parameters.csv`、`catalog/music.csv` 与 `catalog/assets.csv` 为当前配置和资源的导出清单。CSV 改动不会自动进入游戏。\n\n## 我想改一处文案\n\n先复制 Excel 文件为 `MyEdit.xlsx`，放到项目目录。打开「文字和心愿」，改 C 列的对应单元格。保存、关闭 Excel，再在项目目录运行下列命令。先看预检结果，确认后才执行带 `--apply` 的命令。\n\n```sh\npython tools/import_sheet.py MyEdit.xlsx\npython tools/import_sheet.py MyEdit.xlsx --apply\nnode tools/check.cjs\n```\n\n只想改 JSON 时，直接编辑 `config/story.json` 中的 `blessings` 或 `wishes`，保留 UTF-8 和合法的 JSON 引号。执行 `node tools/build.cjs`、`node tools/catalog.cjs`、`node tools/check.cjs`。打开 `play/index.html` 验收。\n\n## 哪些输入可以改\n\n| 文件 | 作用与维护位置 |\n| --- | --- |\n| `assets.json` | 八张插画和两张图集的 ID、尺寸及源文件。原画名称和游戏 WebP 路径一一配对。 |\n| `story.json` | 题签、开场、纸星星彩蛋、五句祝福、十一项心愿、星座和烟花文案。 |\n| `journey.json` | 章节入口、场景背景、近景第一颗星、四个行走落点、翼点、拾取和弦、热点和速度。 |\n| `cats.json` | 13 个尾巴轮廓采样倍率、轻量尾毛、角色比例。保持动作时只改外形。 |\n| `music.json` | 25 个音符、星铃、伴奏、按压时长、总增益和环境音乐。 |\n| `effects.json` | 转场、伙伴补亮、蝶翼、粒子和五个吹烛时间点。 |\n| `share.json` | 显式生成站点时的网页摘要、封面说明和标题。`legacyUrl` 记录旧物料地址。 |\n\n## 工作簿的读取规则\n\n- 「文字和心愿」至「分享信息」六张表使用 C 列，H 列是稳定字段路径。共 95 行，尾巴两端固定为 1。上下限和用途在同一行。文字的上下限表示字符数，数字的单位见 D 列。\n- 「生日乐谱」按 B 列音序定位，导入 C 至 F 列的主音、拍数、铃号和和声。25 个音共 100 个值。主音使用 MIDI 音高，和声为 0 表示此处不加和声。铃号 1 至 5 从左到右。音序 15 到 19 固定走 5、4、3、2、1，保证第三句可以左滑。\n- 「项目索引」「贴图索引」「场景索引」供查阅。表内直接输入数值或纯文字。不要粘贴公式、改变表名、拆分单元格或只移动一列。整表排序时保留字段路径和音序。\n- `catalog/baseline.json` 是随附工作簿的初始数值快照。脚本对照工作簿、快照和当前 JSON，仅应用相对快照有改动的项目。未改的表格项不会覆盖后来单独修改过的 JSON。回退到初值时，直接在 JSON 修改对应字段。\n- 同一字段在两边发生不同更改时默认停止，显示冲突的字段名。先检查 `python tools/import_sheet.py MyEdit.xlsx --prefer-sheet` 列出的差异。确定用表格覆盖这些字段时，再加 `--apply`。每次实际写入前会把七份配置备份到 `.aitest/backup-日期时间/`。\n- 导入器只读工作簿。`node tools/catalog.cjs` 更新 CSV 和离线手册，保留原有 Excel 及其快照。新设备想知道代码当前数值时，直接看 JSON 或刷新后的 CSV。要新建不同结构的工作簿版本，应让模板、字段路径和快照一起升级。\n\n## 坐标、时序与联动\n\n- 首颗星在 `journey.first` 中以 3D 局部坐标定位。随后四颗星使用 `walk`，横向为相对画面左边的比例，纵向为相对顶部的比例。两套坐标不能混填。\n- 翼点使用 620 × 326 的 SVG 坐标，只存右侧五点，另一侧按 `620 - x` 映射。修改点位会同步更新轮廓端点。大幅调整时同时检查 `src/main.js` 的贝塞尔控制柄和内部纹理。\n- `paper` 和 `wick` 为原画坐标。换图时请核对纸星星和蜡烛的实际位置。星星、祝福、心愿和音符的数量对应 UI 与演奏手势。改变数量需要一并更新模板、逻辑、测试和配表。\n- `effects.candle` 单位为毫秒，从点击吹灭时统一计时。依次为 220 倾斜、650 熄灭、910 过渡、1090 睁眼、1580 第二处烟花。数值必须严格递增。启用减少动态效果时会省略中间表情。\n- 修改尾巴或角色比例后按 [美术手册](ART.md) 复核边界、图集与烘焙。增加新汉字时检查标题字体。修改生日歌后核对四个长按位置和完整回放。\n"},{"file":"AGENTS.md","title":"开发与验收","about":"重建、测试、备份与发布边界。","body":"# 本项目的协作约定\n\n本目录是《翩翩的星星》的独立工作区。先读 [AI_HANDOFF.md](AI_HANDOFF.md) 和用户本轮需求。以当前源码和工作区实际文件为准，保留用户已有修改。\n\n1. 从含 `package.json` 的本目录运行命令。若处于原生日仓库，先进入 `pianpian-stars/`。不要误把仓库根目录的 `index.html` 当作源码模板。\n2. 优先修改 `config/*.json`、`src/` 或相应美术源文件。`play/*.html`、`START.html`、`catalog/*.csv` 为输出文件。Excel 可经 [配表手册](docs/PARAMETERS.md) 预检导入。保留原工作簿和 `catalog/baseline.json` 的对应关系。\n3. 普通构建只用 Node.js。依次运行 `node tools/build.cjs`、`node tools/catalog.cjs`、`node tools/check.cjs`。检查几何时追加 `node qa/shoulder.cjs`。测试与设计核对见 [运行逻辑](docs/LOGIC.md)。\n4. 双猫为程序化 3D。外形、摆动和渲染遮挡分层维护。改网格后检查四份 AO、两套兼容图集和坐姿前肢的连续性。改相机或跟随时检查手机窄屏边缘和白猫尾尖，不要靠改变已批准的动作掩盖穿插。\n5. 临时截图、诊断输出、导入备份放到 `.aitest/`。打包使用 `python tools/pack.py`。不要上传测试数据、本地依赖、参考人像、原始对话、生成提示词、浏览器资料或访问凭据。\n6. 提交前查看实际差异与目标分支。源码整理不应该改变上一级线上入口、分享封面或域名。未来是否发布成站点由用户届时决定。\n\n## 快速验收\n\n- 手机竖屏 390 × 844 走完一遍，360 × 640 再检查滚动选愿、禁用 WebGL 的回退和减少动态效果。\n- 点纸星星打开彩蛋。从五颗星、五组蝶翼星点、四句生日歌到十一项心愿，检查返回章节与重玩。\n- 测试静音、切后台、跨页互斥。确认熄烛前火焰常亮，吹灭后两人一起睁眼，导出的合照可读。\n- 若使用全新浏览器，记录浏览器版本与是否开启 WebGL。模拟器通过不能替代真机微信的声音、转发与保存验证。\n"}]};
+const $=s=>document.getElementById(s);
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const host=$('gallery')
+function gallery(){
+ host.replaceChildren()
+ const word=$('filter').value.trim().toLowerCase()
+ for(const a of info.assets){
+  if(!Object.values(a).join(' ').toLowerCase().includes(word))continue
+  const block=document.createElement('div');block.className='picture';
+  block.innerHTML='<a href="'+escape(a.file)+'"><img loading="lazy" src="'+escape(a.file)+'" alt="'+escape(a.scene)+'"></a><div class="pic-text"><h3>'+escape(a.scene)+'</h3><small>'+escape(a.id)+'　'+a.width+' × '+a.height+'</small><p>'+escape(a.usage)+'</p><div class="links"><a href="'+escape(a.master)+'" download>'+(a.id.startsWith('cat')?'模型代码':'PNG 原画')+'</a><a href="'+escape(a.file)+'" download>WebP</a></div></div>'
+  host.append(block)
+ }
+ $('none').hidden=host.childElementCount>0
+}
+$('filter').oninput=gallery;gallery()
+for(const [i,book] of info.books.entries()){
+ const b=document.createElement('button');b.type='button';b.className='card';b.dataset.doc=book.file
+ b.innerHTML='<span>0'+(i+1)+'</span><h3>'+escape(book.title)+'</h3><small>'+escape(book.about)+'</small>'
+ $('cards').append(b)
+}
+function inline(s){
+ return escape(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,label,url)=>{
+  const file=info.books.find(v=>v.file===url||v.file==='docs/'+url)
+  return file?'<a href="#" data-doc="'+file.file+'">'+label+'</a>':label
+ })
+}
+function render(s){
+ let html='',pre=false,table=false
+ for(const line of s.split('\n')){
+  if(line.startsWith(String.fromCharCode(96).repeat(3))){html+=pre?'</pre>':'<pre>';pre=!pre;continue}
+  if(pre){html+=escape(line)+'\n';continue}
+  if(line.startsWith('|')){
+   if(/^\|[\s:|-]+$/.test(line))continue
+   const c=table?'td':'th';if(!table)html+='<table>';table=true
+   html+='<tr>'+line.slice(1,-1).split('|').map(t=>'<'+c+'>'+inline(t.trim())+'</'+c+'>').join('')+'</tr>';continue
+  }
+  if(table){html+='</table>';table=false}
+  if(!line.trim()||line.startsWith('!['))continue
+  const t=line.startsWith('### ')?'h3':line.startsWith('#')?'h2':'p'
+  html+='<'+t+'>'+inline(line.replace(/^#+ /,'').replace(/^- /,'• '))+'</'+t+'>'
+ }
+ return html+(table?'</table>':'')
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-doc]');if(!b)return
+ ev.preventDefault();const item=info.books.find(x=>x.file===b.dataset.doc)
+ $('bookTitle').textContent=item.title;$('file').href=item.file;$('content').innerHTML=render(item.body)
+ for(const table of $('content').querySelectorAll('table')){const th=[...table.querySelectorAll('th')].map(c=>c.textContent);for(const row of table.rows)for(const cell of row.cells)cell.dataset.label=th[cell.cellIndex]||''}
+ if(!$('reader').open)$('reader').showModal()
+ $('reader').scrollTop=0
+})
+$('close').onclick=()=>$('reader').close()
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('prompt').textContent);$('copy').textContent='已复制'}
+ catch{const r=document.createRange();r.selectNodeContents($('prompt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent='已选中，请复制'}
+}
+</script></body></html>

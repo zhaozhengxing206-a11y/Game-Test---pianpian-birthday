@@ -1,0 +1,16 @@
+node_modules/
+.aitest/
+releases/
+site/
+extras/
+__pycache__/
+*.py[cod]
+*.writing
+*.log
+*.zip
+SHA256SUMS
+MyEdit*.xlsx
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
