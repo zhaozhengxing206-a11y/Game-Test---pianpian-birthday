@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翩翩的星星 | 项目手册</title>
+<style>
+:root{color-scheme:light;--ink:#182e4b;--muted:#536888;--paper:#f7f6f3;--border:#dcdfe3;--sky:#1f456d;--sand:#ffdfaf}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}a,button{cursor:pointer}button{background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:3px solid #d68547;outline-offset:4px}
+.wrap{max-width:1120px;width:92%;margin:auto}nav{height:72px;display:flex;align-items:center;gap:24px;white-space:nowrap}
+.brand{font-size:18px;letter-spacing:1px;font-weight:700;margin-right:auto;display:flex;align-items:center;gap:9px}
+.logo{width:31px;height:31px}nav a:not(.brand){color:#405877;font-size:14px}
+header{border-radius:26px;background:#122944;color:white;position:relative;isolation:isolate;overflow:hidden;min-height:394px;display:flex;align-items:center}
+.sky{position:absolute;z-index:-2;inset:0 0 0 auto;width:60%;height:100%;object-fit:cover;object-position:center 62%}
+header:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#102644 0%,#132949 38%,#152c4bea 42%,#182e4b00 68%);z-index:-1}
+.head{padding:42px 5.2%;width:58%}.tag{font-size:13px;color:#f6d6ae;font-weight:500;letter-spacing:2px}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(42px,5.1vw,64px)/1.4 "Songti SC","SimSun",serif;letter-spacing:3px;margin:12px 0}
+.head p{color:#dae5f3;max-width:395px}.buttons{display:flex;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:17px;background:var(--sand);padding:12px 22px;border-radius:35px;color:#222f46;font-weight:650}
+.ghost{background:#fcfaff0a;color:white;border:1px solid #c3d4ee90;padding:11px 21px}
+.btn:hover,.card:hover,.links a:hover{filter:brightness(1.03);transform:translateY(-2px)}
+section{margin:44px auto}.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;flex-wrap:wrap}
+h2{font-size:24px;letter-spacing:1px}h3{font-size:17px}.desc,small{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:15px;padding:20px;display:flex;flex-direction:column;gap:7px;transition:transform .2s}
+.card span:first-child{color:#395d83;letter-spacing:.04em;font-weight:600;font-size:12px}.card span:first-child:after{content:'↗';float:right;font-size:17px}
+.card small{font-size:14px}.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a,.links button{background:#ebeff3;padding:9px 15px;border-radius:8px;display:inline-block;color:#244764}
+aside{background:#ebeee9;padding:19px 22px;margin-top:16px;border-radius:14px;display:flex;align-items:center;gap:20px}
+aside pre{font:14px/1.7 inherit;overflow-wrap:anywhere;white-space:pre-wrap;margin:5px 0;font-family:inherit}
+aside button{white-space:nowrap;border:1px solid #839baa;border-radius:25px;padding:8px 16px;margin-left:auto;font-size:14px}
+#gallery{grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.picture{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:white;display:flex;flex-direction:column}
+.picture img{display:block;width:100%;aspect-ratio:941/1672;object-fit:cover;background:#d6dce6}
+.picture:nth-last-child(-n+2) img{object-fit:contain;background:#1b2c4b}
+.pic-text{padding:13px 13px 16px;display:flex;flex:1;flex-direction:column}
+.picture small{font-size:12px}.pic-text p{font-size:13px;color:#51627b;margin:4px 0 12px}
+.pic-text .links{margin-top:auto;gap:12px}.picture a{color:#295c8d;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.picture .links a{background:none;padding:0} .picture h3{font-size:15px}
+#filter{background:white;border:1px solid #ccd3de;border-radius:24px;padding:8px 17px;width:246px}
+.no{margin:16px 0;color:var(--muted)}.sample{width:100%;border-radius:16px;margin-top:12px;display:block}
+footer{color:var(--muted);padding:22px 0 32px;border-top:1px solid var(--border);font-size:13px}
+dialog{width:min(870px,94vw);max-height:88dvh;border:0;border-radius:17px;padding:0;color:inherit;background:#fff}
+dialog::backdrop{background:#13263ec0}dialog header{position:sticky;top:0;min-height:0;padding:14px 22px;border-radius:0;justify-content:space-between;gap:14px}
+dialog h2{font-size:17px}dialog header a,dialog header button{font-size:14px;color:#ffe6b7}
+dialog header a{margin-left:auto}dialog article{padding:18px 27px 28px}article h2{font-size:21px;margin:20px 0 10px}article h3{margin:15px 0 5px}
+article p{margin:6px 0}article code,article pre{background:#eef1f5;border-radius:6px;color:#173b60;overflow-wrap:anywhere}
+article pre{padding:11px 16px;white-space:pre-wrap;line-height:1.55}article code{padding:1px 4px}article table{border-collapse:collapse;font-size:14px;display:block;overflow:auto}
+article th,article td{padding:6px 10px;border:1px solid #dae1e9;text-align:left;min-width:95px}article th{background:#f0f5f9}
+article a{color:#175583;text-decoration:underline;overflow-wrap:anywhere}
+@media(max-width:900px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.head{width:63%}}
+@media(max-width:680px){nav{height:59px;gap:14px}.brand{font-size:16px}nav a:last-child{display:none}
+ header{border-radius:19px;min-height:0;align-items:end}.sky{width:100%;height:310px;object-position:center 75%}
+ header:after{background:linear-gradient(0deg,#132947 0%,#132947 calc(100% - 222px),transparent calc(100% - 105px))}
+ .head{padding:220px 20px 26px;width:100%}.head h1{font-size:39px;margin:5px 0}.tag{font-size:12px}
+ .head p{font-size:14px}.buttons{gap:8px;margin-top:20px}.btn{padding:11px 16px;gap:7px;font-size:14px}
+ .ghost{padding:10px 15px}section{margin:27px auto}
+ .grid,#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:14px;gap:7px}.card h3{font-size:16px}.card small{font-size:13px}
+ aside{display:block;padding:16px}aside button{margin:6px 0 0}h2{font-size:22px}#filter{width:100%}
+ dialog article{padding:10px 18px 24px}dialog header{padding:14px}article p{font-size:14px}dialog header h2{font-size:14px}
+}
+@media(max-width:680px){
+article table,article table tbody,article table tr,article table td{display:block}
+article table tr{border:1px solid var(--border);border-radius:11px;margin:9px 0;overflow:hidden}
+article table tr:first-child{display:none}
+article table td{border:0;padding:5px 10px 7px;overflow-wrap:anywhere}
+article table td:first-child{padding:8px 10px;background:#edf3f8;font-weight:700}
+article table td:not(:first-child):before{content:attr(data-label);display:block;font-size:12px;color:#5e7696}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<nav><a class="brand" href="#"><svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" width="34" height="34" rx="11" fill="#163453"/><path fill="#ffe1af" d="M17 6a11 11 0 1 0 11 15A10 10 0 0 1 17 6"/><path fill="#fff4de" d="M24 5Q24 11 29 11Q24 11 24 17Q24 11 19 11Q24 11 24 5"/></svg>项目手册</a><a href="#books">交接</a><a href="#art">资源</a><a href="#tables">配表</a><a href="#check">验收</a></nav>
+<header><img class="sky" src="art/share/cover.png" alt="月牙泉边，两只猫并肩望着银河">
+<div class="head"><span class="tag">一起摘星版　/　单人竖屏游戏</span>
+<h1>翩翩的星星</h1><p>从沙丘上的第一颗星，走到月牙泉边的生日烟花。<br>解压后即可离线试玩，也可以单独查看双猫模型。</p>
+<div class="buttons"><a class="btn" href="play/index.html">开始试玩 <span>→</span></a><a class="btn ghost" href="play/cats.html">双猫 3D 预览</a></div></div></header>
+<main>
+<section id="books"><div class="sectiontitle"><h2>接着做这个项目</h2><span class="desc">点开手册即可阅读，无需安装 Markdown 编辑器</span></div>
+<div id="cards" class="grid"></div>
+<aside><div><b>给下一台设备上的 AI</b><pre id="prompt">请先读本目录的 AGENTS.md 和 AI_HANDOFF.md，核对现有配置，运行 node tools/check.cjs，再继续我的需求。保留已定稿的动作、文案和单人玩法。我的下一项需求是……</pre></div><button id="copy" type="button">复制开场语</button></aside></section>
+<section id="art"><div class="sectiontitle"><div><h2>美术资源</h2><span class="desc">PNG 原画与游戏内 WebP 一一对应。两张兼容图集来自同一套 3D 模型。</span></div><input type="search" id="filter" placeholder="搜索场景、文件名或用途" aria-label="筛选美术资源"></div>
+<div class="grid" id="gallery"></div><p class="no" id="none" hidden>没有匹配的资源。可以试试「星空」「许愿」或「三花」。</p>
+<div class="links" style="margin-top:16px"><a href="art/share/cover.png">银河双猫原图</a><a href="art/share/share-cover.jpg">分享封面</a><a href="art/share/legacy-invitation.jpg">原网址邀请卡</a><a href="art/share/legacy-qr.png">原网址二维码</a><a href="catalog/assets.csv" download>文件清单</a></div></section>
+<section id="tables"><div class="sectiontitle"><h2>策划配表</h2><p class="desc">修改工作簿副本后，先预检再导入。构建直接读取 config 里的 JSON。</p></div>
+<div class="links"><a href="catalog/GameTables.xlsx" download>下载 Excel 配表</a><a href="catalog/parameters.csv" download>参数速查 CSV</a><a href="catalog/music.csv" download>生日歌 CSV</a><button type="button" data-doc="docs/PARAMETERS.md">查看导入步骤</button></div>
+</section>
+<section id="check"><div class="sectiontitle"><h2>验收参考</h2><p class="desc">核对两只猫抬爪、翅膀扇动、名字点亮和尾巴的轮廓。</p></div>
+<a href="docs/images/stars.jpg"><img class="sample" src="docs/images/stars.jpg" loading="lazy" alt="星座互动的四个关键画面"></a>
+<div class="links" style="margin-top:16px"><a href="docs/images/walk.jpg">同行与抬爪</a><a href="docs/images/tails.jpg">尾巴调整对比</a><a href="docs/images/scenes.jpg">三个章节对照</a></div>
+</section>
+</main><footer>项目资料与游戏分开存放。只想送出礼物时，单独转发 play/index.html 即可。</footer></div>
+<dialog id="reader"><header><h2 id="bookTitle"></h2><a id="file" download>下载原文</a><button type="button" id="close">关闭</button></header><article id="content"></article></dialog>
+<script>
+const info=/*LIBRARY*/;
+const $=s=>document.getElementById(s);
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const host=$('gallery')
+function gallery(){
+ host.replaceChildren()
+ const word=$('filter').value.trim().toLowerCase()
+ for(const a of info.assets){
+  if(!Object.values(a).join(' ').toLowerCase().includes(word))continue
+  const block=document.createElement('div');block.className='picture';
+  block.innerHTML='<a href="'+escape(a.file)+'"><img loading="lazy" src="'+escape(a.file)+'" alt="'+escape(a.scene)+'"></a><div class="pic-text"><h3>'+escape(a.scene)+'</h3><small>'+escape(a.id)+'　'+a.width+' × '+a.height+'</small><p>'+escape(a.usage)+'</p><div class="links"><a href="'+escape(a.master)+'" download>'+(a.id.startsWith('cat')?'模型代码':'PNG 原画')+'</a><a href="'+escape(a.file)+'" download>WebP</a></div></div>'
+  host.append(block)
+ }
+ $('none').hidden=host.childElementCount>0
+}
+$('filter').oninput=gallery;gallery()
+for(const [i,book] of info.books.entries()){
+ const b=document.createElement('button');b.type='button';b.className='card';b.dataset.doc=book.file
+ b.innerHTML='<span>0'+(i+1)+'</span><h3>'+escape(book.title)+'</h3><small>'+escape(book.about)+'</small>'
+ $('cards').append(b)
+}
+function inline(s){
+ return escape(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,label,url)=>{
+  const file=info.books.find(v=>v.file===url||v.file==='docs/'+url)
+  return file?'<a href="#" data-doc="'+file.file+'">'+label+'</a>':label
+ })
+}
+function render(s){
+ let html='',pre=false,table=false
+ for(const line of s.split('\n')){
+  if(line.startsWith(String.fromCharCode(96).repeat(3))){html+=pre?'</pre>':'<pre>';pre=!pre;continue}
+  if(pre){html+=escape(line)+'\n';continue}
+  if(line.startsWith('|')){
+   if(/^\|[\s:|-]+$/.test(line))continue
+   const c=table?'td':'th';if(!table)html+='<table>';table=true
+   html+='<tr>'+line.slice(1,-1).split('|').map(t=>'<'+c+'>'+inline(t.trim())+'</'+c+'>').join('')+'</tr>';continue
+  }
+  if(table){html+='</table>';table=false}
+  if(!line.trim()||line.startsWith('!['))continue
+  const t=line.startsWith('### ')?'h3':line.startsWith('#')?'h2':'p'
+  html+='<'+t+'>'+inline(line.replace(/^#+ /,'').replace(/^- /,'• '))+'</'+t+'>'
+ }
+ return html+(table?'</table>':'')
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-doc]');if(!b)return
+ ev.preventDefault();const item=info.books.find(x=>x.file===b.dataset.doc)
+ $('bookTitle').textContent=item.title;$('file').href=item.file;$('content').innerHTML=render(item.body)
+ for(const table of $('content').querySelectorAll('table')){const th=[...table.querySelectorAll('th')].map(c=>c.textContent);for(const row of table.rows)for(const cell of row.cells)cell.dataset.label=th[cell.cellIndex]||''}
+ if(!$('reader').open)$('reader').showModal()
+ $('reader').scrollTop=0
+})
+$('close').onclick=()=>$('reader').close()
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('prompt').textContent);$('copy').textContent='已复制'}
+ catch{const r=document.createRange();r.selectNodeContents($('prompt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent='已选中，请复制'}
+}
+</script></body></html>
