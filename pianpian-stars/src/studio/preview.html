@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161e36">
+<meta name="color-scheme" content="dark">
+<title>翩翩与星星 · 月牙泉 3D 动作预览</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="defs">
+ <defs>
+  <symbol id="star" viewBox="0 0 40 40"><path d="M17.3 4.6Q20 0 22.7 4.6L27 12l8.8 2Q40 15 36.5 19L30.8 25l.55 8.3Q31.5 38 27 36l-7-3.4-7 3.4Q8.5 38 8.7 33.3L9.2 25l-5.7-6Q0 15 4.2 14l8.8-2z" fill="#fce3af" stroke="#ffefcc" stroke-width="1.3"/><path d="M13 20q2.25 4.2 4.5 0m5 0q2.25 4.2 4.5 0M18.5 25q1.5 1.5 3 0" stroke="#8f694b" fill="none" stroke-linecap="round" stroke-width="1.7"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h2l1.6-2h6.8L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2Z"/><circle cx="12" cy="12.8" r="3.8"/></symbol>
+  <symbol id="lines" viewBox="0 0 24 24"><path d="M20 16.5a2.5 2.5 0 01-2.5 2.5H11l-6.5 3 .9-4.4A3 3 0 013 15V6a2 2 0 012-2h13a2 2 0 012 2zM7.3 9h8.9M7.3 13h5.3"/></symbol>
+  <symbol id="foot" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><ellipse cx="4.5" cy="10.3" rx="2.2" ry="3.15" transform="rotate(-29 4.5 10.3)"/><ellipse cx="9" cy="6.1" rx="2.2" ry="3.1" transform="rotate(-13 9 6.1)"/><ellipse cx="15.1" cy="6.1" rx="2.2" ry="3.1" transform="rotate(13 15.1 6.1)"/><ellipse cx="19.4" cy="10.3" rx="2.2" ry="3.15" transform="rotate(29 19.4 10.3)"/><path d="M12 10.5c-2.2 0-3.1 1.5-4.7 3.3-1.7 2.1-3.2 4.5-1.2 6.5 1.5 1.3 3.4-.1 5.9-.1s4.4 1.4 5.9.1c2-2 .5-4.4-1.2-6.5-1.6-1.8-2.5-3.3-4.7-3.3Z"/></g></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><path d="M13 18.5c5-.2 9-2.2 9-5.5s-4.5-5.5-10-5.5S2 9.8 2 13c0 2.1 1.8 3.9 5.1 4.8M15 15l-3.5 3.5L15 22"/><path d="M12 2.2v9.5" stroke-dasharray="2.1 3"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3.4 6.8v10L12 22l8.6-5.2v-10ZM3.4 6.8 12 12l8.6-5.2M12 12v10"/></symbol>
+  <symbol id="speed" viewBox="0 0 24 24"><path d="M5 18c-6-7 2-16 10-13 5 2 7 8 4 13M12 14l6-7M5.4 12H7M8 8l1 1M12 6.5V8"/><circle cx="12" cy="14" r="1.5"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.7 6M4 5v6h6"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3.2"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="7.5" width="12.5" height="13.5" rx="2.5"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+ </defs>
+</svg>
+<header class="ui top">
+ <div class="brand"><svg class="logo"><use href="#star"/></svg><h1>翩翩与星星</h1><small>3D 动作预览</small></div>
+ <nav aria-label="选择预览视角" id="views">
+  <button data-view="pair">同行</button><button data-view="meet">对望</button><button data-view="sit">看星星</button><button data-view="lead">翩翩</button><button data-view="pal">星星</button><button data-view="game"><svg><use href="#phone"/></svg>手机视角</button>
+ </nav>
+ <div class="tools">
+  <button id="texts" aria-haspopup="dialog"><svg><use href="#lines"/></svg><span>首页彩蛋</span></button>
+  <button id="save" type="button" title="保存当前画面" aria-label="保存当前画面"><svg><use href="#camera"/></svg></button>
+ </div>
+</header>
+<main id="space">
+ <div id="stage">
+  <img id="back" alt="" hidden src="data:image/webp;base64,/*ART*/">
+  <canvas id="model" aria-label="可旋转的翩翩与星星三维模型。拖动或按方向键旋转，滚轮或双指缩放，空格定格。" tabindex="0"></canvas>
+ </div>
+ <div class="ui" id="zooms">
+  <button id="closer" title="放大" aria-label="放大"><svg><use href="#add"/></svg></button>
+  <button id="farther" title="缩小" aria-label="缩小"><svg><use href="#minus"/></svg></button>
+ </div>
+ <button class="ui" type="button" id="swat" hidden><svg><use href="#star"/></svg>伸爪摘星</button>
+ <div class="ui hint" id="hint">拖动旋转 · 滚轮缩放</div>
+ <div class="ui" id="notice" role="status"></div>
+ <div id="busy"><svg class="logo"><use href="#star"/></svg><span>正在准备两只小猫…</span></div>
+</main>
+<footer class="ui bottom">
+ <div class="details"><b id="detailTitle">月牙泉 · 同行</b><span id="count"></span></div>
+ <div class="controls" role="group" aria-label="模型控制">
+  <button id="stride" aria-pressed="true" title="切换走路与站立"><svg><use href="#foot"/></svg><span>走动</span></button>
+  <button id="spin" aria-pressed="false" title="转动一周"><svg><use href="#orbit"/></svg><span>转一圈</span></button>
+  <button id="stone" aria-pressed="false" title="切换灰色素模"><svg><use href="#cube"/></svg><span>素模</span></button>
+  <button id="lite" aria-pressed="false" title="切换手机用轻量模型"><svg><use href="#speed"/></svg><span>轻量</span></button>
+  <button id="hold" aria-pressed="false" title="暂停或继续动作"><svg><use id="playSymbol" href="#pause"/></svg><span>定格</span></button>
+  <button id="home" title="回到默认镜头和动作"><svg><use href="#reset"/></svg><span>复位</span></button>
+ </div>
+ <p class="sign">月牙泉 <i>✦</i> 动作预览</p>
+</footer>
+<dialog id="words" aria-labelledby="wordTitle">
+ <div class="reading">
+  <div class="readingHead"><span>首页彩蛋</span><button class="round" id="exitWords" title="关闭" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+ 
+  <section class="script" aria-live="polite">
+   <svg class="logo"><use href="#star"/></svg>
+   <h2 id="wordTitle"></h2>
+   <div id="paras"></div>
+   <button id="testCTA"></button>
+  </section>
+  <div class="readingFoot"><span id="issue"></span><button id="copyWords"><svg><use href="#copy"/></svg><span>复制文案</span></button></div>
+  <textarea id="manual" aria-label="长按复制文案" hidden readonly></textarea>
+ </div>
+</dialog>
+<dialog id="picture" aria-label="保存预览图">
+ <div class="reading">
+  <div class="readingHead"><span>长按图片保存</span><button class="round" id="exitPicture" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
+  <img alt="当前模型画面" id="snapshot">
+  <a id="download" download>下载 PNG</a>
+ </div>
+</dialog>
+<noscript>请在开启 JavaScript 和 WebGL 的浏览器中打开这个 3D 预览。</noscript>
+<script>
+function explainFailure(){
+ const panel=document.getElementById('busy');panel.hidden=false;panel.classList.add('oops');
+ panel.querySelector('span').textContent='这个窗口未能启动 3D。请下载 HTML 文件，用开启硬件加速的 Chrome、Edge 或 Safari 打开。也可以直接看随附的预览图。'
+}
+window.addEventListener('error',()=>{if(!window.ready)explainFailure()});
+</script>
+<script>/*THREE*/</script>
+<script>
+'use strict';
+const PP=/*PLAN*/;
+const baked=/*BAKE*/,reduced=/*LOW*/,perch=/*PERCH*/,sitting=null/*SEATED*/,lines=/*WORDS*/;
+/*FILES*/
+</script>
+</body>
+</html>
+
+
