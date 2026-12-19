@@ -1,0 +1,16 @@
+{
+  "transitionMs": 280,
+  "pairMs": 360,
+  "flapSeconds": 2.92,
+  "flapDelay": 0.65,
+  "trailMax": 240,
+  "twinkleMax": 250,
+  "burstMax": 7,
+  "candle": {
+    "bend": 220,
+    "out": 650,
+    "rise": 910,
+    "awake": 1090,
+    "spark": 1580
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "master": 0.84,
+  "ambientBeat": 0.79,
+  "finaleBeat": 0.65,
+  "holdMs": 580,
+  "finalHoldMs": 800,
+  "beatMs": 220,
+  "bells": [
+    67,
+    69,
+    71,
+    72,
+    74
+  ],
+  "bellColors": [
+    "#a5cafa",
+    "#f7b9ac",
+    "#a1d8cd",
+    "#c6b6eb",
+    "#edcf95"
+  ],
+  "notes": [
+    {
+      "midi": 67,
+      "beats": 1.5,
+      "bell": 1,
+      "harmony": 60
+    },
+    {
+      "midi": 67,
+      "beats": 0.5,
+      "bell": 1,
+      "harmony": 0
+    },
+    {
+      "midi": 69,
+      "beats": 2,
+      "bell": 2,
+      "harmony": 53
+    },
+    {
+      "midi": 67,
+      "beats": 2,
+      "bell": 1,
+      "harmony": 55
+    },
+    {
+      "midi": 72,
+      "beats": 2,
+      "bell": 4,
+      "harmony": 52
+    },
+    {
+      "midi": 71,
+      "beats": 4,
+      "bell": 3,
+      "harmony": 55
+    },
+    {
+      "midi": 67,
+      "beats": 1.5,
+      "bell": 1,
+      "harmony": 59
+    },
+    {
+      "midi": 67,
+      "beats": 0.5,
+      "bell": 1,
+      "harmony": 0
+    },
+    {
+      "midi": 69,
+      "beats": 2,
+      "bell": 2,
+      "harmony": 53
+    },
+    {
+      "midi": 67,
+      "beats": 2,
+      "bell": 1,
+      "harmony": 55
+    },
+    {
+      "midi": 74,
+      "beats": 2,
+      "bell": 5,
+      "harmony": 59
+    },
+    {
+      "midi": 72,
+      "beats": 4,
+      "bell": 4,
+      "harmony": 52
+    },
+    {
+      "midi": 67,
+      "beats": 1.5,
+      "bell": 1,
+      "harmony": 60
+    },
+    {
+      "midi": 67,
+      "beats": 0.5,
+      "bell": 1,
+      "harmony": 0
+    },
+    {
+      "midi": 79,
+      "beats": 2,
+      "bell": 5,
+      "harmony": 60
+    },
+    {
+      "midi": 76,
+      "beats": 2,
+      "bell": 4,
+      "harmony": 55
+    },
+    {
+      "midi": 72,
+      "beats": 2,
+      "bell": 3,
+      "harmony": 52
+    },
+    {
+      "midi": 71,
+      "beats": 2,
+      "bell": 2,
+      "harmony": 55
+    },
+    {
+      "midi": 69,
+      "beats": 3,
+      "bell": 1,
+      "harmony": 53
+    },
+    {
+      "midi": 77,
+      "beats": 1.5,
+      "bell": 5,
+      "harmony": 57
+    },
+    {
+      "midi": 77,
+      "beats": 0.5,
+      "bell": 5,
+      "harmony": 0
+    },
+    {
+      "midi": 76,
+      "beats": 2,
+      "bell": 4,
+      "harmony": 60
+    },
+    {
+      "midi": 72,
+      "beats": 2,
+      "bell": 2,
+      "harmony": 52
+    },
+    {
+      "midi": 74,
+      "beats": 2,
+      "bell": 3,
+      "harmony": 55
+    },
+    {
+      "midi": 72,
+      "beats": 4,
+      "bell": 2,
+      "harmony": 48
+    }
+  ],
+  "ambient": [
+    64,
+    67,
+    69,
+    0,
+    72,
+    69,
+    67,
+    0,
+    62,
+    64,
+    67,
+    0,
+    69,
+    0,
+    67,
+    64,
+    60,
+    64,
+    67,
+    0,
+    69,
+    72,
+    76,
+    0,
+    74,
+    72,
+    69,
+    0,
+    67,
+    64,
+    62,
+    0
+  ],
+  "intervals": [
+    1,
+    1,
+    1.54,
+    0.46,
+    1,
+    0.92,
+    1.57,
+    0.51
+  ]
+}

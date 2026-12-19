@@ -1,0 +1,92 @@
+[
+  {
+    "id": "hero",
+    "scene": "封面",
+    "usage": "封面人物与纸星星，右侧为翩翩",
+    "master": "art/masters/hero.png",
+    "file": "art/web/hero.webp",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "id": "chase",
+    "scene": "月牙泉和星空",
+    "usage": "四个双猫场景共用的星空沙丘背景",
+    "master": "art/masters/chase.png",
+    "file": "art/web/chase.webp",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "id": "box",
+    "scene": "生日歌",
+    "usage": "星铃与琴键使用同一个背景",
+    "master": "art/masters/box.png",
+    "file": "art/web/box.webp",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "id": "wish",
+    "scene": "许愿",
+    "usage": "闭眼，默认显示常亮烛火",
+    "master": "art/masters/wish.png",
+    "file": "art/web/wish.webp",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "id": "blow",
+    "scene": "吹蜡烛",
+    "usage": "吹气时的表情",
+    "master": "art/masters/blow.png",
+    "file": "art/web/blow.webp",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "id": "rise",
+    "scene": "睁眼过渡",
+    "usage": "烟雾出现后的过渡表情",
+    "master": "art/masters/rise.png",
+    "file": "art/web/rise.webp",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "id": "awake",
+    "scene": "愿望达成",
+    "usage": "两人都睁开眼睛",
+    "master": "art/masters/awake.png",
+    "file": "art/web/awake.webp",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "id": "moon",
+    "scene": "烟花和合照",
+    "usage": "保存合照时的绘制底图",
+    "master": "art/masters/moon.png",
+    "file": "art/web/moon.webp",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "id": "cat0",
+    "scene": "翩翩，奶油白猫",
+    "usage": "未启用 WebGL 时使用，12 列 16 行，每格 208 × 184",
+    "master": "src/cats/model.js",
+    "file": "art/atlas/cream.webp",
+    "width": 2496,
+    "height": 2944
+  },
+  {
+    "id": "cat1",
+    "scene": "星星，三花猫",
+    "usage": "未启用 WebGL 时使用，12 列 16 行，每格 208 × 184",
+    "master": "src/cats/model.js",
+    "file": "art/atlas/calico.webp",
+    "width": 2496,
+    "height": 2944
+  }
+]
